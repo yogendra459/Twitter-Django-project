@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block title %} Twitter Clone {% endblock %}
+
+{% block content %}
+<h1 class="text-center mt-4">Welcome Twitter app</h1>
+<h2>
+    {% if form.instant.pk %}
+    Edit Tweet
+    {% else %}
+    Create tweet
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{form.as_p}}
+        <button class="btn btn-warning" type="submit">Submit</button>
+        <a href="{% url 'tweet_list' %}">Bact to tweet list</a>
+    </form>
+</h2>
+{% endblock %}
+
